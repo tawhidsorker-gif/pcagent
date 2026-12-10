@@ -42,8 +42,8 @@ To run the full capabilities of **Itachi Gaming Ai**, configure the following AP
 
 ## Installation & Setup
 
-1. Click the **Itachi Gaming Ai** download button above to open the release page and download `ItachiGamingAi-V1.0.1.exe` (or download it from the **Actions → Artifacts** tab).
-2. Double-click `ItachiGamingAi-V1.0.1.exe` on Windows. If **Windows Defender SmartScreen** appears, click **More info → Run anyway**.
+1. Click the **Itachi Gaming Ai** download button above to open the release page and download `ItachiGamingAi.exe` (or download it from the **Actions → Artifacts** tab).
+2. Double-click `ItachiGamingAi.exe` on Windows. If **Windows Defender SmartScreen** appears, click **More info → Run anyway**.
 3. Open **Itachi Gaming Ai** and enter your **Gemini**, **Cloudflare**, and **Pollinations** API keys on the setup screen—or click **Skip** (*Offline*) and configure them later from **Settings**.
 
 ---
