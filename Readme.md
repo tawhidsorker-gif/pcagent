@@ -7,7 +7,7 @@
 
 Created by **Tawhid Sarkar**
 
-[[https://img.shields.io/badge/Itachi%20Gaming%20Ai-Download-7C3AED?style=for-the-badge&logo=windows&logoColor=white]](https://github.com/tawhidsorker-gif/pcagent/releases/tag/V1.0.1) download new released
+<a href="https://github.com/tawhidsorker-gif/pcagent/releases/tag/V1.0.1"><img src="https://img.shields.io/badge/Itachi%20Gaming%20Ai-Download-7C3AED?style=for-the-badge&logo=windows&logoColor=white" alt="Itachi Gaming Ai" /></a> download new released
 
 </div>
 
