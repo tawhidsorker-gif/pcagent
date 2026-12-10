@@ -1,30 +1,30 @@
-<div align="center">
+&lt;div align=&quot;center&quot;&gt;
 
-<img src="https://raw.githubusercontent.com/tawhidsorker-gif/phoneagent/main/logo.jpg" alt="Itachi Gaming Ai Logo" width="240" />
+&lt;img src=&quot;https://www.google.com/search?q=https://raw.githubusercontent.com/tawhidsorker-gif/pcagent/main/logo.jpg&quot; alt=&quot;Itachi Gaming Ai Logo&quot; width=&quot;240&quot; /&gt;
 
 # Itachi Gaming Ai
-**Permission-Based Phone Control via Accessibility, Q&A, Image Generation & Upcoming Video Generation**
+**Smart Windows Desktop Assistant, Q&A, Banglish Support, Image & Video Generation**
 
 Created by **Tawhid Sarkar**
 
-[![Itachi Gaming Ai](https://img.shields.io/badge/Itachi%20Gaming%20Ai-Download-7C3AED?style=for-the-badge&logo=android&logoColor=white)](https://github.com/tawhidsorker-gif/phoneagent/releases/tag/V1.0.1) download new released
+[Itachi Gaming Ai](https://www.google.com/search?q=https://github.com/tawhidsorker-gif/pcagent/releases/tag/V1.0.1) download new released
 
-</div>
+&lt;/div&gt;
 
 ---
 
 ## Overview
 
-**Itachi Gaming Ai** is an intelligent Android assistant developed by **Tawhid Sarkar**. With explicit user permission through Android Accessibility services, it can assist with phone control while also answering general questions and generating images—with video generation scheduled to roll out in a future update.
+**Itachi Gaming Ai** (**Pcagent**) is an intelligent Windows desktop assistant developed by **Tawhid Sarkar**. It supports Bengali, English, and Banglish conversations, assists with quick PC actions (YouTube/web search and battery status), stays silent for reading inside the app while speaking automatically when minimized, and generates or edits images and videos via Pollinations AI.
 
 ---
 
-## Core Capabilities & Roadmap
+## Core Capabilities
 
-* **Permission-Based Phone Control (Accessibility):** Performs phone actions only after explicit user permission and Accessibility setup.
-* **Smart Q&A:** Answers questions and helps with everyday tasks and gaming queries.
-* **Image Generation:** Creates AI-generated images from prompts.
-* **Video Generation *(Upcoming Update)*:** Currently in development and will be enabled in a future update.
+* **Smart Q&A & Banglish Support:** Answers questions in Bengali, English, and Banglish, and handles quick Windows actions like opening YouTube/web searches and checking battery status.
+* **Silent In-App Reading & Minimized Voice Mode:** Stays muted by default inside the app so you can read comfortably (click the bottom `🔇` button to toggle voice), and automatically speaks via Windows TTS when minimized.
+* **Image Generation & Editing:** Creates and edits AI-generated images from prompts with a built-in download button.
+* **Video Generation:** Generates `.mp4` videos from text or images with built-in playback and save options *(requires Paid balance enabled on your Pollinations API key)*.
 
 ---
 
@@ -35,16 +35,16 @@ To run the full capabilities of **Itachi Gaming Ai**, configure the following AP
 | API Service | Purpose | Status |
 | :--- | :--- | :--- |
 | **Gemini API Key** | Core intelligence, reasoning, and question answering | [Required](https://aistudio.google.com/apikey) |
-| **Cloudflare API Key** | Cloud routing, edge processing, and service integration | [Required](https://dash.cloudflare.com/profile/api-tokens) |
-| **Pollinations API Key** | Media and image generation workflows | [Required](https://pollinations.ai) |
+| **Cloudflare API Key** | Cloud routing, edge processing, and fallback chat | [Optional](https://dash.cloudflare.com/profile/api-tokens) |
+| **Pollinations API Key** | Image generation, image editing, and video generation | [Required](https://pollinations.ai) |
 
 ---
 
-## Installation & Permissions
+## Installation & Setup
 
-1. Click the **Itachi Gaming Ai** download button above to open the release page and download the `.apk` file.
-2. Enable **Install unknown apps** for your browser or file manager in Android settings and install the application.
-3. Open **Itachi Gaming Ai**, enter your **Gemini**, **Cloudflare**, and **Pollinations** API keys, and grant **Accessibility** permission if you want permission-based phone control.
+1. Click the **Itachi Gaming Ai** download button above to open the release page and download `ItachiGamingAi-V1.0.1.exe` (or download it from the **Actions → Artifacts** tab).
+2. Double-click `ItachiGamingAi-V1.0.1.exe` on Windows. If **Windows Defender SmartScreen** appears, click **More info → Run anyway**.
+3. Open **Itachi Gaming Ai** and enter your **Gemini**, **Cloudflare**, and **Pollinations** API keys on the setup screen—or click **Skip** (*Offline*) and configure them later from **Settings**.
 
 ---
 
