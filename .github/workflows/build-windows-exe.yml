@@ -23,9 +23,19 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pyinstaller
 
-      - name: Build ItachiGamingAi.exe
+      - name: Prepare app icon
+        shell: powershell
         run: |
-          pyinstaller --noconfirm --onefile --windowed --name "ItachiGamingAi-V1.0.1" main.py
+          python -c "import os; from PIL import Image; src = next((f for f in ['icon.ico','icon.png','logo.jpg','logo.png'] if os.path.exists(f)), None); (Image.open(src).save('icon.ico', format='ICO', sizes=[(256,256),(128,128),(64,64),(48,48),(32,32),(16,16)]) if src and src != 'icon.ico' else None)"
+
+      - name: Build ItachiGamingAi.exe
+        shell: powershell
+        run: |
+          if (Test-Path "icon.ico") {
+            pyinstaller --noconfirm --onefile --windowed --icon="icon.ico" --name "ItachiGamingAi-V1.0.1" main.py
+          } else {
+            pyinstaller --noconfirm --onefile --windowed --name "ItachiGamingAi-V1.0.1" main.py
+          }
 
       - name: Upload EXE Artifact
         uses: actions/upload-artifact@v4
