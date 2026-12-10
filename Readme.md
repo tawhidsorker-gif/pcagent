@@ -1,15 +1,15 @@
-&lt;div align=&quot;center&quot;&gt;
+<div align="center">
 
-&lt;img src=&quot;https://www.google.com/search?q=https://raw.githubusercontent.com/tawhidsorker-gif/pcagent/main/logo.jpg&quot; alt=&quot;Itachi Gaming Ai Logo&quot; width=&quot;240&quot; /&gt;
+<img src="https://raw.githubusercontent.com/tawhidsorker-gif/phoneagent/main/logo.jpg" alt="Itachi Gaming Ai Logo" width="240" />
 
 # Itachi Gaming Ai
-**Smart Windows Desktop Assistant, Q&A, Banglish Support, Image & Video Generation**
+**Permission-Based Phone Control via Accessibility, Q&A, Image Generation & Upcoming Video Generation**
 
 Created by **Tawhid Sarkar**
 
-[Itachi Gaming Ai](https://www.google.com/search?q=https://github.com/tawhidsorker-gif/pcagent/releases/tag/V1.0.1) download new released
+[![Itachi Gaming Ai](https://img.shields.io/badge/Itachi%20Gaming%20Ai-Download-7C3AED?style=for-the-badge&logo=android&logoColor=white)](https://github.com/tawhidsorker-gif/phoneagent/releases/tag/V1.0.1) download new released
 
-&lt;/div&gt;
+</div>
 
 ---
 
