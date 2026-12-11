@@ -1,4 +1,4 @@
-name: Build Windows EXE
+name: Build Windows EXE and MSIX
 
 on:
   push:
@@ -19,26 +19,105 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt pyinstaller
-
-      - name: Prepare app icon
         shell: powershell
         run: |
-          python -c "import os; from PIL import Image; src = next((f for f in ['icon.ico','icon.png','logo.jpg','logo.png'] if os.path.exists(f)), None); (Image.open(src).save('icon.ico', format='ICO', sizes=[(256,256),(128,128),(64,64),(48,48),(32,32),(16,16)]) if src and src != 'icon.ico' else None)"
+          python -m pip install --upgrade pip
+          $req = if (Test-Path "requirements.txt") { "requirements.txt" } elseif (Test-Path "Requirements.txt") { "Requirements.txt" } else { throw "requirements.txt not found" }
+          pip install -r $req pyinstaller
+
+      - name: Prepare app icon and Store assets
+        shell: powershell
+        run: |
+          @'
+          import os
+          from PIL import Image
+
+          os.makedirs("msix_staging/Assets", exist_ok=True)
+          src = next((f for f in ["icon.png", "logo.jpg", "logo.png", "icon.ico"] if os.path.exists(f)), None)
+          if src:
+              img = Image.open(src).convert("RGBA")
+          else:
+              img = Image.new("RGBA", (256, 256), (124, 58, 237, 255))
+
+          img.save("icon.ico", format="ICO", sizes=[(256, 256), (128, 128), (64, 64), (48, 48), (32, 32), (16, 16)])
+
+          for name, size in [
+              ("StoreLogo.png", (50, 50)),
+              ("Square44x44Logo.png", (44, 44)),
+              ("Square150x150Logo.png", (150, 150)),
+          ]:
+              img.resize(size, Image.Resampling.LANCZOS).save(f"msix_staging/Assets/{name}", format="PNG")
+
+          wide = Image.new("RGBA", (310, 150), (15, 23, 42, 255))
+          icon_fit = img.resize((130, 130), Image.Resampling.LANCZOS)
+          wide.paste(icon_fit, ((310 - 130) // 2, (150 - 130) // 2), icon_fit)
+          wide.save("msix_staging/Assets/Wide310x150Logo.png", format="PNG")
+          '@ | python -
 
       - name: Build ItachiGamingAi.exe
         shell: powershell
         run: |
-          if (Test-Path "icon.ico") {
-            pyinstaller --noconfirm --onefile --windowed --icon="icon.ico" --name "ItachiGamingAi-V1.0.1" main.py
-          } else {
-            pyinstaller --noconfirm --onefile --windowed --name "ItachiGamingAi-V1.0.1" main.py
-          }
+          $entry = if (Test-Path "main.py") { "main.py" } elseif (Test-Path "Main.py") { "Main.py" } else { throw "main.py not found" }
+          pyinstaller --noconfirm --onefile --windowed --icon="icon.ico" --name "ItachiGamingAi-V1.0.1" $entry
 
-      - name: Upload EXE Artifact
+      - name: Build MSIX package for Microsoft Store
+        shell: powershell
+        run: |
+          Copy-Item "dist\ItachiGamingAi-V1.0.1.exe" "msix_staging\ItachiGamingAi-V1.0.1.exe" -Force
+
+          @'
+          <?xml version="1.0" encoding="utf-8"?>
+          <Package
+            xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+            xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+            xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+            IgnorableNamespaces="uap rescap">
+            <Identity
+              Name="TawhidSorker.ItachiGamingAIFree"
+              Publisher="CN=59E3BA61-2FA8-4318-B4F1-6036DC054B8E"
+              Version="1.0.1.0"
+              ProcessorArchitecture="x64" />
+            <Properties>
+              <DisplayName>Itachi Gaming AI Free</DisplayName>
+              <PublisherDisplayName>Tawhid Sorker</PublisherDisplayName>
+              <Logo>Assets\StoreLogo.png</Logo>
+            </Properties>
+            <Dependencies>
+              <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22621.0" />
+            </Dependencies>
+            <Resources>
+              <Resource Language="en-us" />
+            </Resources>
+            <Applications>
+              <Application
+                Id="ItachiGamingAI"
+                Executable="ItachiGamingAi-V1.0.1.exe"
+                EntryPoint="Windows.FullTrustApplication">
+                <uap:VisualElements
+                  DisplayName="Itachi Gaming AI Free"
+                  Description="Smart Windows Desktop Assistant with Q&amp;A, Banglish support, image generation, and video generation."
+                  BackgroundColor="transparent"
+                  Square150x150Logo="Assets\Square150x150Logo.png"
+                  Square44x44Logo="Assets\Square44x44Logo.png">
+                  <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+                </uap:VisualElements>
+              </Application>
+            </Applications>
+            <Capabilities>
+              <rescap:Capability Name="runFullTrust" />
+            </Capabilities>
+          </Package>
+          '@ | Set-Content -Path "msix_staging\AppxManifest.xml" -Encoding UTF8
+
+          $makeappx = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeappx.exe" | Select-Object -Last 1).FullName
+          if (-not $makeappx) { throw "makeappx.exe not found" }
+          & $makeappx pack /d msix_staging /p "dist\ItachiGamingAi-V1.0.1.msix" /o
+          if ($LASTEXITCODE -ne 0) { throw "makeappx failed with exit code $LASTEXITCODE" }
+
+      - name: Upload EXE and MSIX Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ItachiGamingAi-V1.0.1-Windows
-          path: dist/ItachiGamingAi-V1.0.1.exe
+          path: |
+            dist/ItachiGamingAi-V1.0.1.exe
+            dist/ItachiGamingAi-V1.0.1.msix
