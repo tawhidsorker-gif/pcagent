@@ -13,6 +13,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Locate or Unzip Windows Project
+        id: find_proj
+        shell: powershell
+        run: |
+          if (-not (Test-Path "main.py") -and -not (Test-Path "Main.py")) {
+            $zip = Get-ChildItem -Filter "*Pcagent*.zip" -Recurse | Select-Object -First 1
+            if ($zip) {
+              Expand-Archive -Path $zip.FullName -DestinationPath "win_src" -Force
+            }
+          }
+          $mainFile = Get-ChildItem -Filter "main.py" -Recurse | Select-Object -First 1
+          if (-not $mainFile) { throw "main.py not found!" }
+          $dir = $mainFile.DirectoryName
+          "dir=$dir" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -22,20 +37,30 @@ jobs:
         shell: powershell
         run: |
           python -m pip install --upgrade pip
-          $req = if (Test-Path "requirements.txt") { "requirements.txt" } elseif (Test-Path "Requirements.txt") { "Requirements.txt" } else { throw "requirements.txt not found" }
-          pip install -r $req pyinstaller
+          $proj = "${{ steps.find_proj.outputs.dir }}"
+          $req = Join-Path $proj "requirements.txt"
+          if (Test-Path $req) { pip install -r $req pyinstaller } else { pip install pywebview pillow pyinstaller }
 
       - name: Prepare app icon and Store assets
         shell: powershell
         run: |
+          $proj = "${{ steps.find_proj.outputs.dir }}"
           @'
-          import os
+          import os, sys
           from PIL import Image
 
+          proj = sys.argv[1]
           os.makedirs("msix_staging/Assets", exist_ok=True)
-          src = next((f for f in ["icon.png", "logo.jpg", "logo.png", "icon.ico"] if os.path.exists(f)), None)
+          candidates = [
+              os.path.join(proj, "logo.jpg"), os.path.join(proj, "logo.png"), os.path.join(proj, "icon.png"),
+              "logo.jpg", "logo.png", "icon.png", "icon.ico"
+          ]
+          src = next((f for f in candidates if os.path.exists(f)), None)
           if src:
               img = Image.open(src).convert("RGBA")
+              w, h = img.size
+              side = min(w, h)
+              img = img.crop(((w - side)//2, (h - side)//2, (w + side)//2, (h + side)//2))
           else:
               img = Image.new("RGBA", (256, 256), (124, 58, 237, 255))
 
@@ -48,17 +73,18 @@ jobs:
           ]:
               img.resize(size, Image.Resampling.LANCZOS).save(f"msix_staging/Assets/{name}", format="PNG")
 
-          wide = Image.new("RGBA", (310, 150), (15, 23, 42, 255))
+          wide = Image.new("RGBA", (310, 150), (19, 19, 20, 255))
           icon_fit = img.resize((130, 130), Image.Resampling.LANCZOS)
           wide.paste(icon_fit, ((310 - 130) // 2, (150 - 130) // 2), icon_fit)
           wide.save("msix_staging/Assets/Wide310x150Logo.png", format="PNG")
-          '@ | python -
+          '@ | python - $proj
 
       - name: Build ItachiGamingAi.exe
         shell: powershell
         run: |
-          $entry = if (Test-Path "main.py") { "main.py" } elseif (Test-Path "Main.py") { "Main.py" } else { throw "main.py not found" }
-          pyinstaller --noconfirm --onefile --windowed --icon="icon.ico" --name "ItachiGamingAi-V1.0.1" $entry
+          $proj = "${{ steps.find_proj.outputs.dir }}"
+          $entry = Join-Path $proj "main.py"
+          pyinstaller --noconfirm --onefile --windowed --collect-all webview --icon="icon.ico" --name "ItachiGamingAi-V1.0.1" $entry
 
       - name: Build MSIX package for Microsoft Store
         shell: powershell
@@ -95,8 +121,8 @@ jobs:
                 EntryPoint="Windows.FullTrustApplication">
                 <uap:VisualElements
                   DisplayName="Itachi Gaming AI Free"
-                  Description="Smart Windows Desktop Assistant with Q&amp;A, Banglish support, image generation, and video generation."
-                  BackgroundColor="transparent"
+                  Description="Itachi Gaming AI Desktop App with Gemini Dark UI, multi-AI council, voice, vision, and image generation."
+                  BackgroundColor="#131314"
                   Square150x150Logo="Assets\Square150x150Logo.png"
                   Square44x44Logo="Assets\Square44x44Logo.png">
                   <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
