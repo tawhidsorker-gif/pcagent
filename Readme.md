@@ -1,4 +1,70 @@
-<div align="center"><img src="https://raw.githubusercontent.com/tawhidsorker-gif/pcagent/main/logo.jpg" alt="Itachi Gaming Ai Logo" width="180" />Itachi Gaming AiAll-in-One Multi-AI Desktop, Mobile & Web Assistant — Zero API Keys RequiredBuilt by Tawhid SarkarDownload EXE
-Launch Web App
-Get Premium</div>Use without install the appRun this in Windows PowerShell (click the copy button on the right) to launch Itachi Gaming Ai instantly as a standalone desktop window with local chat storage:Start-Process msedge '--app=https://itachi-ai.t25338774.workers.dev/?app=1'
-Three Dedicated ModesSwitch cleanly from the top-left dropdown so every task uses the right AI engine without mixing anything up:ModePurposeAccess💬 NormalFast Q&A, multilingual chat, and image/document analysisFree & Premium🎨 ImageAI image generation and photo editingPremium📄 FileInstant creation & download of PDF, Word (.docx), Excel (.xlsx), and Text (.txt) filesFree & PremiumWhy Itachi Gaming Ai?Zero API Key Setup: Ready to use out of the box—no Gemini, Cloudflare, or external API keys required.Live Voice & Camera (App Exclusive): Real-time voice conversations with camera vision and Male / Female neural voices inside the Windows & Android apps.Permanent Local Storage: App Mode (?app=1) saves your chat history directly on your PC or phone—never lost on restart.16+ Languages: Full support for Bengali, English, Banglish, Hindi, Arabic, Urdu, Japanese, and more.Cross-Platform Sync: Sign in with Google or Microsoft across Web, Windows, and Android.Video Generation: Coming Soon.Free vs. I.G PremiumFeatureFreeI.G PremiumUnlimited Q&A & Multilingual Chat✅✅Document & File Generation (PDF, DOCX, XLSX, TXT)✅✅App-Exclusive Live Voice & Camera✅✅AI Image Generation & Photo Editing❌✅Full Programming & Code Generation❌✅I.G Premium Engine Toggle in Settings❌✅How to Get Premium:Contact Tawhid Sarkar directly via tawhid.cc.cc or t25338774@gmail.com to activate Premium on your account.Windows EXE InstallationClick Download Windows EXE above to get ItachiGamingAi.exe from the latest release.Double-click ItachiGamingAi.exe to launch. (If Windows Defender SmartScreen appears, click More info → Run anyway; if Smart App Control blocks unsigned executables on Windows 11, use the Use without install the app PowerShell command above.)Sign in with Google or Microsoft and start chatting right away.<div align="center">Developer & Supporttawhid.cc.cc • t25338774@gmail.com</div>
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/tawhidsorker-gif/pcagent/main/logo.jpg" alt="Itachi Gaming Ai Logo" width="240" />
+
+Itachi Gaming Ai
+
+Smart Windows, Android & Web AI Assistant — Multilingual Support, Image Editing, File Generation & Live Voice
+
+Created by Tawhid Sarkar
+
+<a href="https://github.com/tawhidsorker-gif/pcagent/releases/tag/V1.0.1"><img src="https://img.shields.io/badge/Itachi%20Gaming%20Ai-Download-7C3AED?style=for-the-badge&logo=windows&logoColor=white" alt="Itachi Gaming Ai" /></a> download new released
+
+</div>
+
+Overview
+
+Itachi Gaming Ai (Pcagent) is a modern, cloud-powered AI assistant developed by Tawhid Sarkar with a sleek Gemini Dark interface. It works out of the box with zero API key setup—supporting Bengali, English, Banglish, Hindi, Arabic, and 16+ interface languages. You can sign in seamlessly with Google or Microsoft across Windows, Android, and Web, with permanent local chat storage in App Mode.
+
+Core Capabilities
+
+Zero API Key Setup: Ready to use immediately after opening—no external API keys or manual configuration needed.
+
+Three Dedicated Work Modes (Top-Left Dropdown):
+
+💬 Normal Mode: Fast Q&A, multilingual conversations, and image or document analysis without accidentally triggering image generation.
+
+🎨 Image Mode: Generates original AI images and edits uploaded photos with a built-in download button (Premium).
+
+📄 File Mode: Instantly creates and downloads PDF (.pdf), Word (.docx), Excel (.xlsx), and Text (.txt) files directly from your prompt.
+
+App-Exclusive Live Voice & Camera Mode: Talk directly with Itachi Gaming Ai in real time using your microphone and camera inside the Windows Desktop and Android apps, complete with Male / Female neural voice options.
+
+Permanent Local App Storage: In App Mode (?app=1), your entire chat history stays saved securely on your PC or phone—even after restarting.
+
+Video Generation: Coming Soon.
+
+Free vs. Premium (I.G Premium)
+
+Free Access: Includes unlimited Q&A, general conversations, multilingual support, document/file generation (PDF, DOCX, XLSX, TXT), and app-exclusive Live Voice.
+
+Premium Access (I.G Premium): Unlocks AI Image Generation, Photo Editing, Full Code Generation, and the I.G Premium mode inside Settings.
+
+Want to upgrade to Premium?
+
+Contact Tawhid Sarkar directly via tawhid.cc.cc or email t25338774@gmail.com to activate Premium on your account.
+
+🚀 Use without install the app
+
+Copy and paste this command into Windows PowerShell (using the copy button on the right) to launch Itachi Gaming Ai directly as a desktop app with local chat storage enabled:
+
+Start-Process msedge '--app=https://itachi-ai.t25338774.workers.dev/?app=1'
+
+
+Installation & Setup
+
+Click the Itachi Gaming Ai download button above to open the release page and download ItachiGamingAi.exe (or download it from the Actions → Artifacts tab).
+
+Double-click ItachiGamingAi.exe on Windows. If Windows Defender SmartScreen appears, click More info → Run anyway (or use the Use without install the app PowerShell command above if Smart App Control is enabled on Windows 11).
+
+Open Itachi Gaming Ai, sign in with your Google or Microsoft account, and start chatting immediately—no API keys required.
+
+Helpline & Contact
+
+Need help, support, or want to activate Premium on your account? Reach out through any of the channels below:
+
+Developer: Tawhid Sarkar
+
+Website / Contact: tawhid.cc.cc
+
+Email: t25338774@gmail.com
