@@ -143,7 +143,7 @@ jobs:
       - name: Upload EXE and MSIX Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ItachiGamingAi
+          name: ItachiGamingAi-V1.0.1-Windows
           path: |
-            dist/ItachiGamingAi.exe
-            dist/ItachiGamingAi.msix
+            dist/ItachiGamingAi-V1.0.1.exe
+            dist/ItachiGamingAi-V1.0.1.msix
