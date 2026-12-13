@@ -45,7 +45,7 @@ To run the full capabilities of **Itachi Gaming Ai**, configure the following AP
 Copy and paste this command into **Windows PowerShell** to launch **Itachi Gaming AI** directly as a desktop app (with local chat storage enabled):
 
 ```powershell
-Start-Process msedge '--app=[https://itachi-ai.t25338774.workers.dev/?app=1](https://itachi-ai.t25338774.workers.dev/?app=1)'
+Start-Process msedge '--app=https://itachi-ai.t25338774.workers.dev/?app=1'
 ```
 
 ---
