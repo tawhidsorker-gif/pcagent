@@ -8,7 +8,9 @@ Smart Windows, Android & Web AI Assistant — Multilingual Support, Image Editin
 
 Created by Tawhid Sarkar
 
-<a href="https://github.com/tawhidsorker-gif/pcagent/releases/tag/V1.0.1"><img src="https://img.shields.io/badge/Itachi%20Gaming%20Ai-Download-7C3AED?style=for-the-badge&logo=windows&logoColor=white" alt="Itachi Gaming Ai" /></a> download new released
+<a href="https://github.com/tawhidsorker-gif/pcagent/releases/tag/V1.0.1"><img src="https://img.shields.io/badge/Itachi%20Gaming%20Ai-Download-7C3AED?style=for-the-badge&logo=windows&logoColor=white" alt="Itachi Gaming Ai" /></a>
+ 
+<a href="https://itachi-ai.t25338774.workers.dev"><img src="https://img.shields.io/badge/Use%20Now-In%20Web-A8C7FA?style=for-the-badge&logo=googlechrome&logoColor=131314" alt="Use Now In Web" /></a>
 
 </div>
 
