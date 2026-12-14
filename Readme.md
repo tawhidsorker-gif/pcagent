@@ -54,6 +54,29 @@ Start-Process "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" -Ar
 
 ---
 
+## ⚡ Permanent Install (PowerShell — Run as Administrator)
+
+Open **Windows PowerShell as Administrator**, paste the command below, and press **Enter** to permanently install **Itachi Gaming Ai** (with Desktop & Start Menu shortcuts):
+
+```powershell
+$d = "$env:LOCALAPPDATA\ItachiGamingAi"
+New-Item -ItemType Directory -Force -Path $d | Out-Null
+if (-not (Get-Command python -ErrorAction SilentlyContinue)) {
+  winget install -e --id Python.Python.3.12 --silent --accept-package-agreements --accept-source-agreements
+  $env:Path = [System.Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [System.Environment]::GetEnvironmentVariable('Path','User')
+}
+Invoke-WebRequest -Uri "[https://raw.githubusercontent.com/tawhidsorker-gif/pcagent/main/main.py](https://raw.githubusercontent.com/tawhidsorker-gif/pcagent/main/main.py)" -OutFile "$d\main.py"
+python -m pip install --quiet --upgrade pywebview
+$pw = (Get-Command pythonw -ErrorAction SilentlyContinue).Source
+if (-not $pw) { $pw = (Get-Command python).Source }$ws = New-Object -ComObject WScript.Shell
+foreach ($p in @("$env:USERPROFILE\Desktop\Itachi Gaming AI.lnk", "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Itachi Gaming AI.lnk")) {
+  $s =$ws.CreateShortcut($p)$s.TargetPath = $pw$s.Arguments = "`"$d\main.py`""
+  $s.WorkingDirectory = $d$s.Save()
+}
+Start-Process $pw -ArgumentList "`"$d\main.py`""
+
+---
+
 ## Installation & Setup
 
 1. Click the **Itachi Gaming Ai** download button above to open the release page and download **`ItachiGamingAi.exe`** (or download it from the **Actions → Artifacts** tab).
