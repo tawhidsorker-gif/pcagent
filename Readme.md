@@ -49,7 +49,7 @@ Created by **Tawhid Sarkar**
 Copy and paste this command into **Windows PowerShell** (using the copy button on the right) to launch **Itachi Gaming Ai** directly as a desktop app with local chat storage enabled:
 
 ```powershell
-Start-Process msedge '--app=[https://itachi-ai.t25338774.workers.dev/?app=1](https://itachi-ai.t25338774.workers.dev/?app=1)'
+Start-Process "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" -ArgumentList "--app=https://itachi-ai.t25338774.workers.dev/?app=1"
 ```
 
 ---
